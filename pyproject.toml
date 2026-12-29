@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trasluz"
+description = "See the hidden data in photos, Office files and PDFs before you send them, and create a clean copy. Offline."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "src/trasluz/gui/fuentes/OFL.txt"]
+requires-python = ">=3.11"
+dynamic = ["version"]
+keywords = ["privacy", "metadata", "exif", "redaction", "docx", "xlsx", "pptx", "pdf"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Environment :: X11 Applications :: Qt",
+  "Natural Language :: English",
+  "Natural Language :: Spanish",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = [
+  # Los mínimos son las primeras versiones sin fallos de seguridad conocidos que nos afecten.
+  "lxml>=6.1",
+  "pi-heif>=1.3",
+  "pikepdf>=10.0",
+  "pillow>=13.0",
+  "pypdfium2>=5.0",
+  "PySide6-Essentials>=6.8",
+]
+
+[project.optional-dependencies]
+dev = ["openpyxl>=3.1", "pillow-heif>=1.0", "pytest>=8.2", "python-docx>=1.2", "python-pptx>=1.0", "reportlab>=4.2", "ruff>=0.8"]
+
+[project.urls]
+Homepage = "https://github.com/Martinezg-dev/trasluz"
+Issues = "https://github.com/Martinezg-dev/trasluz/issues"
+Changelog = "https://github.com/Martinezg-dev/trasluz/blob/main/CHANGELOG.md"
+
+[project.scripts]
+trasluz = "trasluz.__main__:main"
+
+[project.gui-scripts]
+trasluz-gui = "trasluz.gui.app:main"
+
+[tool.hatch.version]
+path = "src/trasluz/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trasluz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+ignore = ["UP042", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S311"]
+"packaging/*" = ["E402", "S603"]
