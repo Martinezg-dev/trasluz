@@ -3,6 +3,8 @@ name: Publicar
 on:
   push:
     tags: ["v*"]
+  # A mano crea y prueba los programas, pero no publica nada.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -47,6 +49,7 @@ jobs:
 
   publicar:
     needs: crear
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -55,7 +58,11 @@ jobs:
         with:
           merge-multiple: true
       - run: sha256sum Trasluz-* > SHA256SUMS
-      - run: gh release create "$GITHUB_REF_NAME" Trasluz-* SHA256SUMS --verify-tag --generate-notes
+      - name: Crear la versión, o completarla si se creó en la web
+        run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+          gh release upload "$GITHUB_REF_NAME" Trasluz-* SHA256SUMS
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

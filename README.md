@@ -162,7 +162,7 @@ The code and its comments are in Spanish. The engine is in `src/trasluz/motor/`,
 
 **Another language:** copy `src/trasluz/idiomas/en.json`, translate the right-hand side of each line and add the language in `src/trasluz/idioma.py`. The tests tell you if a sentence is missing.
 
-To publish a version, change the number in `src/trasluz/__init__.py` and push a tag such as `v0.5.0`. GitHub builds the Windows and Linux programs.
+To publish a version, change the number in `src/trasluz/__init__.py` and create a release with a tag such as `v0.5.0`. GitHub builds the Windows and Linux programs.
 
 **Next steps:** reading text in images, ZIP files and videos.
 

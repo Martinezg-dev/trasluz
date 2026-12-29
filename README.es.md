@@ -181,7 +181,7 @@ src/trasluz/
 tests/         las pruebas crean sus propios archivos trampa, con datos inventados
 ```
 
-Para publicar una versión, cambia el número en `src/trasluz/__init__.py` y sube una etiqueta como `v0.5.0`. GitHub prepara los programas de Windows y Linux.
+Para publicar una versión, cambia el número en `src/trasluz/__init__.py` y crea una versión con una etiqueta como `v0.5.0`. GitHub prepara los programas de Windows y Linux.
 
 **Otro idioma:** copia `src/trasluz/idiomas/en.json`, traduce la parte derecha de cada línea y añade el idioma en `src/trasluz/idioma.py`. Las pruebas avisan si falta una frase.
 
