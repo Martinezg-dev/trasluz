@@ -1,6 +1,7 @@
 """Animaciones, avisos breves, deshacer y portapapeles."""
 
 import time
+from pathlib import Path
 
 import crear
 import pytest
@@ -24,6 +25,8 @@ def ventana(request):
     esperar(v)
     v.close()
     movimiento.ajustar(False)
+    # Sin pantalla, Qt suelta el portapapeles después de que Python termine y se cae al salir.
+    QGuiApplication.clipboard().clear()
 
 
 def esperar(v, extra=0.0):
@@ -77,8 +80,8 @@ def test_copiar_archivo(ventana, guardar, tmp_path):
     ventana._repintar_resumen()
     assert ventana.copiar.isVisible() and ventana.copiar.text() == "Copiar archivos"
     ventana.copiar.click()
-    copias = {u.toLocalFile() for u in QGuiApplication.clipboard().mimeData().urls()}
-    assert copias == {str(tmp_path / "a_limpio.jpg"), str(tmp_path / "b_limpio.docx")}
+    copias = {Path(u.toLocalFile()) for u in QGuiApplication.clipboard().mimeData().urls()}
+    assert copias == {tmp_path / "a_limpio.jpg", tmp_path / "b_limpio.docx"}
     ventana._ir_a_archivo(0)
     (tmp_path / "a_limpio.jpg").unlink()
     ventana.copiar.click()
@@ -165,7 +168,7 @@ def test_foco_solo_con_teclado(ventana):
     assert not foco.con_teclado
 
 
-def test_texto_no_interpreta_ni_corta():
+def test_texto_no_interpreta_ni_corta(ventana):
     pieza = Texto("<b>hola</b> " + "palabra " * 30)
     pieza.setWordWrap(True)
     assert pieza.heightForWidth(200) > pieza.heightForWidth(600) > 0
